@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atre | Текстильная архитектура пространства</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-bg: #FDFCFB;
+            --color-beige-grey: #E8E1DC; /* Сделали чуть светлее и благороднее */
+            --color-red-orange: #B85B4B;
+            --color-text: #2A2A2A;
+            --color-text-light: #6A6A6A;
+            
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Manrope', sans-serif;
+            
+            --spacing-section: 160px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.4s ease;
+        }
+
+        a:hover {
+            color: var(--color-red-orange);
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--color-text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 40px 0;
+            z-index: 100;
+            color: #fff;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 36px;
+            letter-spacing: 0.05em;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 100px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1600566753086-00f18efc2291?q=80&w=2070') center/cover;
+            filter: brightness(0.65);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 6vw;
+            color: #fff;
+            max-width: 900px;
+            animation: fadeUp 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* 1. Текстильные решения (Solutions) */
+        .solutions {
+            padding: var(--spacing-section) 0;
+            background-color: var(--color-bg);
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px; /* Тонкие зазоры для журнального эффекта */
+        }
+
+        .solution-card {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .solution-card img {
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 1;
+            transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .solution-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 60%);
+            z-index: 2;
+            transition: opacity 0.5s ease;
+        }
+
+        .solution-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .solution-card h3 {
+            position: relative;
+            z-index: 3;
+            font-size: 32px;
+            font-weight: 400;
+        }
+
+        /* 2. Интерьеры по комнатам (Rooms) */
+        .rooms {
+            padding: var(--spacing-section) 0;
+            background-color: var(--color-beige-grey);
+        }
+
+        .room-row {
+            display: flex;
+            align-items: center;
+            border-top: 1px solid rgba(42, 42, 42, 0.15);
+            padding: 60px 0;
+        }
+
+        .room-row:last-child {
+            border-bottom: 1px solid rgba(42, 42, 42, 0.15);
+        }
+
+        .room-text {
+            width: 50%;
+            padding-right: 60px;
+        }
+
+        .room-text h3 {
+            font-size: 5vw;
+            color: var(--color-text);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .room-text p {
+            font-size: 16px;
+            color: var(--color-text-light);
+            max-width: 400px;
+        }
+
+        .room-image {
+            width: 50%;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        /* Чередование блоков для динамики */
+        .room-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .room-row:nth-child(even) .room-text {
+            padding-right: 0;
+            padding-left: 80px;
+        }
+
+        /* 3. Портфолио (Portfolio) */
+        .portfolio {
+            padding: var(--spacing-section) 0;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 80px;
+        }
+
+        .project-card .project-img {
+            height: 600px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .project-card h3 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            font-size: 16px;
+            color: var(--color-text-light);
+            max-width: 80%;
+        }
+
+        /* 4. Подбор тканей (Fabrics) - Акцент на живые фото */
+        .fabrics {
+            padding: var(--spacing-section) 0;
+            background-color: var(--color-bg);
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .fabrics-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .fabrics-text h2 {
+            font-size: 56px;
+            margin-bottom: 40px;
+        }
+
+        .fabrics-text p {
+            font-size: 18px;
+            color: var(--color-text-light);
+            margin-bottom: 25px;
+        }
+
+        .fabrics-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            position: relative;
+        }
+
+        .fabrics-images img {
+            height: 400px;
+        }
+
+        .fabrics-images img:nth-child(2) {
+            transform: translateY(60px);
+        }
+
+        /* CTA & Footer */
+        .cta-section {
+            padding: 200px 0;
+            text-align: center;
+            background-color: var(--color-beige-grey);
+        }
+
+        .cta-section h2 {
+            font-size: 64px;
+            max-width: 1000px;
+            margin: 0 auto 60px auto;
+        }
+
+        .cta-link {
+            display: inline-block;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-red-orange);
+            border-bottom: 1px solid var(--color-red-orange);
+            padding-bottom: 8px;
+        }
+
+        footer {
+            padding: 80px 0;
+            background-color: var(--color-text);
+            color: #fff;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .footer-col h4 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: var(--color-bg);
+        }
+
+        .footer-col ul { list-style: none; font-size: 14px; }
+        .footer-col ul li { margin-bottom: 15px; }
+        .footer-col ul li a { opacity: 0.6; }
+        .footer-col ul li a:hover { opacity: 1; color: #fff; }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Адаптив */
+        @media (max-width: 1024px) {
+            .solutions-grid { grid-template-columns: repeat(2, 1fr); }
+            .room-row, .room-row:nth-child(even) { flex-direction: column; padding: 40px 0; }
+            .room-text, .room-image { width: 100%; padding: 0 !important; }
+            .room-image { height: 400px; margin-top: 30px; }
+            .portfolio-grid, .fabrics-container { grid-template-columns: 1fr; gap: 60px; }
+            .fabrics-images img:nth-child(2) { transform: translateY(0); }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 10vw; }
+        }
+        @media (max-width: 768px) {
+            .solutions-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">Atre</div>
+            <nav>
+                <a href="#solutions">Решения</a>
+                <a href="#rooms">Интерьеры</a>
+                <a href="#portfolio">Портфолио</a>
+                <a href="#fabrics">Ткани</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Текстиль, который меняет ощущение пространства</h1>
+        </div>
+    </section>
+
+    <!-- Блок 1: Текстильные решения -->
+    <section id="solutions" class="solutions">
+        <div class="container">
+            <div class="section-header">
+                <h2>Текстильные решения</h2>
+                <p>Архитектурный подход к оформлению окон. Мы проектируем системы, которые управляют светом и дополняют геометрию пространства.</p>
+            </div>
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <img src="https://images.unsplash.com/photo-1615876234886-fd9a39fda97f?q=80&w=1000" alt="Римские шторы">
+                    <h3>Римские шторы</h3>
+                </div>
+                <div class="solution-card">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1000" alt="Портьеры и тюль">
+                    <h3>Портьеры и тюль</h3>
+                </div>
+                <div class="solution-card">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000" alt="Рулонные шторы">
+                    <h3>Рулонные шторы</h3>
+                </div>
+                <div class="solution-card">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1000" alt="Плиссе">
+                    <h3>Плиссе</h3>
+                </div>
+                <div class="solution-card">
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1000" alt="Электрокарнизы">
+                    <h3>Электрокарнизы</h3>
+                </div>
+                <div class="solution-card">
+                    <img src="https://images.unsplash.com/photo-1522771731478-44eb10e5c776?q=80&w=1000" alt="Текстиль для спальни">
+                    <h3>Текстиль для дома</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок 2: Интерьеры по комнатам -->
+    <section id="rooms" class="rooms">
+        <div class="container">
+            <div class="section-header">
+                <h2>Среда обитания</h2>
+            </div>
+            
+            <div class="room-row">
+                <div class="room-text">
+                    <h3>Гостиная</h3>
+                    <p>Центр притяжения дома. Создаем репрезентативный, но уютный образ, работая с объемами, многослойностью и акустикой помещения.</p>
+                </div>
+                <div class="room-image">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1500" alt="Гостиная">
+                </div>
+            </div>
+
+            <div class="room-row">
+                <div class="room-text">
+                    <h3>Спальня</h3>
+                    <p>Пространство абсолютного покоя. Используем ткани с эффектом блэкаут, мягкие фактуры и обволакивающие силуэты для идеального сна.</p>
+                </div>
+                <div class="room-image">
+                    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1500" alt="Спальня">
+                </div>
+            </div>
+
+            <div class="room-row">
+                <div class="room-text">
+                    <h3>Детская</h3>
+                    <p>Безопасность, экологичность и эстетика, которая растет вместе с ребенком. Легкие в уходе ткани и надежные солнцезащитные системы.</p>
+                </div>
+                <div class="room-image">
+                    <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1500" alt="Детская">
+                </div>
+            </div>
+
+            <div class="room-row">
+                <div class="room-text">
+                    <h3>Кухня</h3>
+                    <p>Баланс красоты и практичности. Римские шторы, деревянные жалюзи и материалы, устойчивые к изменениям температуры и влажности.</p>
+                </div>
+                <div class="room-image">
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745a872f?q=80&w=1500" alt="Кухня">
+                </div>
+            </div>
+
+            <div class="room-row">
+                <div class="room-text">
+                    <h3>Загородный дом</h3>
+                    <p>Панорамное остекление, вторые светы и террасы. Интегрируем сложные инженерные системы и моторизацию в масштабные архитектурные проекты.</p>
+                </div>
+                <div class="room-image">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1500" alt="Загородный дом">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Блок 3: Портфолио -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <h2>Избранные проекты</h2>
+            </div>
+            <div class="portfolio-grid">
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=1500" alt="Проект 1">
+                    </div>
+                    <h3>Апартаменты на набережной</h3>
+                    <p>Монохромный интерьер, где настроение задает сложная фактура льна и скрытые карнизные системы.</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1598928506311-c55dedbfc1f2?q=80&w=1500" alt="Проект 2">
+                    </div>
+                    <h3>Резиденция в сосновом лесу</h3>
+                    <p>Интеграция моторизованных рулонных штор в панорамное остекление гостиной со вторым светом.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок 4: Подбор тканей (Живые фото из салона) -->
+    <section id="fabrics" class="fabrics">
+        <div class="container fabrics-container">
+            <div class="fabrics-text">
+                <h2>Материя вдохновения</h2>
+                <p>Мы не используем стоковые каталоги. В нашей студии собрана уникальная библиотека образцов от европейских текстильных мануфактур. Вы прикасаетесь к реальным фактурам: тяжести дикого шелка, мягкости кашемира и структурности необработанного льна.</p>
+                <p>Процесс подбора происходит вживую. Мы раскладываем палетки на столе, оцениваем драпировку тканей при естественном и теплом вечернем свете, чтобы найти идеальный тон для вашего интерьера.</p>
+            </div>
+            <div class="fabrics-images">
+                <!-- Здесь подразумеваются ваши реальные макро-фотографии тканей и процесса -->
+                <img src="https://images.unsplash.com/photo-1605333385732-47c0b001a1db?q=80&w=1000" alt="Макро фото ткани из салона">
+                <img src="https://images.unsplash.com/photo-1584556812952-905ffd0c611a?q=80&w=1000" alt="Раскладка образцов на столе">
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Давайте создадим интерьер, в который захочется возвращаться каждый день</h2>
+            <a href="#" class="cta-link">Обсудить проект</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Atre</h4>
+                <p style="opacity: 0.6; font-size: 14px; max-width: 300px;">
+                    Ателье интерьерного текстиля. Создаем атмосферу через тактильность и свет.
+                </p>
+            </div>
+            <div class="footer-col">
+                <ul>
+                    <li><a href="#">Для дизайнеров</a></li>
+                    <li><a href="#">Процесс работы</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <ul>
+                    <li><a href="#">hello@atre-textile.com</a></li>
+                    <li><a href="#">+7 000 000 00 00</a></li>
+                    <li><br></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Telegram</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
